@@ -17,7 +17,8 @@ export default function Loader({ onDone }) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 640;
 
-    function finish(exitDelay = 400) {
+    function finish(exitDelay = 500) {
+      setStage(2);
       setHidden(true);
       setTimeout(onDone, exitDelay);
     }
@@ -30,9 +31,9 @@ export default function Loader({ onDone }) {
 
     const total = isMobile ? 600 : 800;
     const t1 = setTimeout(() => setStage(1), total * 0.08);
-    const t2 = setTimeout(() => finish(400), total);
+    const t2 = setTimeout(() => finish(500), total);
 
-    const skip = () => finish(150);
+    const skip = () => finish(200);
     window.addEventListener('click', skip, { once: true });
     window.addEventListener('keydown', skip, { once: true });
     window.addEventListener('touchstart', skip, { once: true });
@@ -50,10 +51,14 @@ export default function Loader({ onDone }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-cream flex items-center justify-center transition-opacity duration-400 ${
+      className={`fixed inset-0 z-[100] bg-cream flex items-center justify-center transition-all duration-500 ${
         hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{ transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)' }}
+      style={{
+        transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)',
+        transform: hidden ? 'scale(1.04)' : 'scale(1)',
+        filter: hidden ? 'blur(6px)' : 'blur(0px)',
+      }}
     >
       <div className="sr-only" role="status">Ładowanie La Vista Pizza</div>
 
@@ -76,6 +81,17 @@ export default function Loader({ onDone }) {
         >
           z pieca opalanego drewnem
         </p>
+
+        <div className="mt-5 w-32 sm:w-40 h-px bg-chestnut overflow-hidden rounded-full">
+          <div
+            className="h-full bg-terracotta"
+            style={{
+              width: stage >= 1 ? '100%' : '0%',
+              transition: `width ${stage >= 1 ? '700ms' : '0ms'} cubic-bezier(0.16,1,0.3,1)`,
+              transitionDelay: '150ms',
+            }}
+          />
+        </div>
       </div>
     </div>
   );

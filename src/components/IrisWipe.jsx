@@ -32,7 +32,8 @@ export default function IrisWipe({ children, className = '', delay = 0, as: Tag 
       style={{
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
         transitionDelay: `${delay}ms`,
-        transform: visible ? 'translateY(0)' : 'translateY(14px)',
+        transform: visible ? 'translateY(0) scale(1)' : 'translateY(14px) scale(0.985)',
+        willChange: visible ? 'auto' : 'opacity, transform',
       }}
     >
       {children}

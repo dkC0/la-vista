@@ -27,7 +27,7 @@ export default function App() {
       <ScrollToHash />
       <GrainOverlay />
       <Nav key={location.pathname} />
-      <main id="main">
+      <main id="main" key={location.pathname} className="page-fade">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
