@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="og-room" cx="38%" cy="45%" r="80%">
+      <stop offset="0%" stop-color="#2F2A2C"/>
+      <stop offset="100%" stop-color="#181517"/>
+    </radialGradient>
+    <radialGradient id="og-spot" cx="38%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F6E0CB" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F6E0CB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-crust" cx="50%" cy="50%" r="50%">
+      <stop offset="72%" stop-color="#E8A0AC" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#D98F5B" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#A85C32" stop-opacity="0.9"/>
+    </radialGradient>
+    <radialGradient id="og-sauce" cx="46%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#F2A6A8"/>
+      <stop offset="55%" stop-color="#E8848C"/>
+      <stop offset="100%" stop-color="#D26C76"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-room)"/>
+  <rect width="1200" height="630" fill="url(#og-spot)"/>
+
+  <circle cx="430" cy="315" r="270" fill="#FBF4EE" opacity="0.96"/>
+  <circle cx="430" cy="315" r="232" fill="url(#og-crust)"/>
+  <circle cx="430" cy="315" r="196" fill="url(#og-sauce)"/>
+
+  <g fill="#FFFFFF" opacity="0.95">
+    <ellipse cx="360" cy="255" rx="62" ry="42" transform="rotate(-8 360 255)"/>
+    <ellipse cx="510" cy="300" rx="68" ry="46" transform="rotate(10 510 300)"/>
+    <ellipse cx="410" cy="400" rx="60" ry="40" transform="rotate(-5 410 400)"/>
+  </g>
+
+  <g fill="#6B7251">
+    <path d="M390 280 q26 -26 54 -2 q-10 30 -42 30 q-14 -12 -12 -28z"/>
+    <path d="M470 240 q26 -26 54 -2 q-10 30 -42 30 q-14 -12 -12 -28z" transform="rotate(25 500 265)"/>
+  </g>
+
+  <text x="780" y="290" fill="#FBF7F0" font-family="Georgia, serif" font-style="italic" font-size="56" opacity="0.95">La Vista Pizza</text>
+  <text x="780" y="345" fill="#E8A0AC" font-family="Georgia, serif" font-style="italic" font-size="32" opacity="0.9">Różowa Pizza</text>
+  <text x="780" y="390" fill="#D9CBB8" font-family="Arial, sans-serif" font-size="22" opacity="0.85" letter-spacing="2">ALEJE RACŁAWICKIE 22 · LUBLIN</text>
+</svg>

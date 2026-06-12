@@ -1,0 +1,82 @@
+import { useEffect, useState } from 'react';
+
+/**
+ * "La Vista Pizza" wordmark reveal — light, editorial, calm.
+ * Simple fade + scale-in on a warm cream background, no glow/bloom.
+ * Total ~0.8s desktop / ~0.6s mobile. Skippable on any input.
+ * Respects prefers-reduced-motion: shows the full wordmark statically for ~200ms.
+ */
+const WORD = 'La Vista';
+const SUB = 'Pizza';
+
+export default function Loader({ onDone }) {
+  const [stage, setStage] = useState(0); // 0: hidden, 1: visible, 2: exit
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 640;
+
+    function finish(exitDelay = 400) {
+      setHidden(true);
+      setTimeout(onDone, exitDelay);
+    }
+
+    if (prefersReduced) {
+      setStage(1);
+      const t = setTimeout(() => finish(150), 200);
+      return () => clearTimeout(t);
+    }
+
+    const total = isMobile ? 600 : 800;
+    const t1 = setTimeout(() => setStage(1), total * 0.08);
+    const t2 = setTimeout(() => finish(400), total);
+
+    const skip = () => finish(150);
+    window.addEventListener('click', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
+    window.addEventListener('touchstart', skip, { once: true });
+    window.addEventListener('wheel', skip, { once: true });
+
+    return () => {
+      [t1, t2].forEach(clearTimeout);
+      window.removeEventListener('click', skip);
+      window.removeEventListener('keydown', skip);
+      window.removeEventListener('touchstart', skip);
+      window.removeEventListener('wheel', skip);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div
+      className={`fixed inset-0 z-[100] bg-cream flex items-center justify-center transition-opacity duration-400 ${
+        hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      }`}
+      style={{ transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)' }}
+    >
+      <div className="sr-only" role="status">Ładowanie La Vista Pizza</div>
+
+      <div className="relative flex flex-col items-center" aria-hidden="true">
+        <div
+          className="font-display font-light tracking-wide text-ink transition-all duration-700"
+          style={{
+            fontSize: 'min(11vw, 4.5rem)',
+            opacity: stage >= 1 ? 1 : 0,
+            transform: stage >= 1 ? 'scale(1)' : 'scale(0.96)',
+            transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)',
+          }}
+        >
+          {WORD} <span className="text-terracotta">{SUB}</span>
+        </div>
+
+        <p
+          className="whisper text-sm sm:text-base mt-3 transition-opacity duration-500"
+          style={{ opacity: stage >= 1 ? 0.85 : 0, transitionDelay: '120ms' }}
+        >
+          z pieca opalanego drewnem
+        </p>
+      </div>
+    </div>
+  );
+}
