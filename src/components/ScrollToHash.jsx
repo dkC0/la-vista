@@ -15,12 +15,20 @@ export default function ScrollToHash() {
       const el = document.getElementById(id);
       if (el) {
         requestAnimationFrame(() => {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.__lenis) {
+            window.__lenis.scrollTo(el, { offset: -80, duration: 1.2 });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
         return;
       }
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, [pathname, hash]);
 
   return null;

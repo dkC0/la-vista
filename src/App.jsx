@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import GrainOverlay from './components/GrainOverlay';
 import Loader from './components/Loader';
 import ScrollToHash from './components/ScrollToHash';
+import SmoothScroll from './components/SmoothScroll';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
 import About from './pages/About';
@@ -23,6 +24,7 @@ export default function App() {
   return (
     <>
       {loading && <Loader onDone={handleDone} />}
+      <SmoothScroll />
       <a href="#main" className="skip-link">Przejdź do treści</a>
       <ScrollToHash />
       <GrainOverlay />
